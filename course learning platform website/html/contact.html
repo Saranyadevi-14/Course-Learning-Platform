@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Contact</title>
+  <link rel="stylesheet" href="css/header.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #111;
+}
+section {
+  margin-top: 30px;
+  text-align: center;
+}
+.contact-section h2,
+.office-section h2,
+.origins-section h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+.subtitle {
+  font-size: 1.15rem;
+  margin-bottom: 24px;
+  color: #333;
+}
+.contact-box {
+  position: relative;
+  width: 410px;
+  height: 180px;
+  margin: 0 auto 50px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.curved-border {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.contact-content {
+  position: relative;
+  z-index: 2;
+  width: 85%;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  color: #2a2a2a;
+  text-align: left;
+}
+.label {
+  font-weight: bold;
+}
+.contact-content a {
+  color: #2686c0;
+  text-decoration: none;
+}
+
+.office-section {
+  margin-top: 30px;
+}
+.office-locations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 28px;
+}
+.office {
+  width: 310px;
+}
+.office img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(40,40,60,0.08);
+}
+.office-location {
+  margin-top: 10px;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.origins-section {
+  margin: 40px auto 60px auto;
+  max-width: 630px;
+  font-size: 1.11rem;
+  line-height: 1.6;
+  text-align: center;
+}
+@media (max-width: 1024px) {
+  .contact-box {
+    width: 90%;
+    height: auto;
+    padding: 20px;
+  }
+
+  .contact-content {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .office {
+    width: 45%; /* two columns */
+  }
+
+  .office-location {
+    font-size: 1.15rem;
+  }
+
+  .origins-section {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
+}
+
+/* Mobile (up to 600px) */
+@media (max-width: 600px) {
+  .contact-section h2,
+  .office-section h2,
+  .origins-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    margin-bottom: 18px;
+  }
+
+  .contact-box {
+    width: 100%;
+    margin-bottom: 30px;
+    padding: 16px;
+  }
+
+  .contact-content {
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .office-locations {
+    gap: 20px;
+  }
+
+  .office {
+    width: 100%; /* single column */
+  }
+
+  .office img {
+    height: 190px;
+  }
+
+  .office-location {
+    font-size: 1.05rem;
+  }
+
+  .origins-section {
+    font-size: 0.95rem;
+    padding: 0 15px;
+  }
+}
+
+  </style>
+</head>
+<body>
+     <nav class="navbar">
+  <div class="nav-left">
+    <span class="logo">
+      <img src="images/logo1.jpg" alt="Logo"/>
+    </span>
+    <input type="text" placeholder="Search courses" class="search" />
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li>
+      <span class="dropdown-trigger" id="coursesDropdownBtn">Courses</span>
+      <div class="courses-dropdown-overlay" id="coursesDropdown">
+        <div class="courses-dropdown-content">
+          <div class="courses-col">
+            <div class="courses-head">Explore Roles</div>
+            <ul>
+              <li>Data Analyst</li>
+              <li>Project Manager</li>
+              <li>Cyber Security Analyst</li>
+              <li>Data Scientist</li>
+              <li>Business Intelligence Analyst</li>
+              <li>Digital Marketing Specialist</li>
+              <li>UI / UX Designer</li>
+              <li>Machine Learning Engineer</li>
+              <li>Social Media Specialist</li>
+              <li>Computer Support Specialist</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Explore Categories</div>
+            <ul>
+              <li>Business</li>
+              <li>Data Science</li>
+              <li>Information Technology</li>
+              <li>Computer Science</li>
+              <li>Life Sciences</li>
+              <li>Physical Science and Engineering</li>
+              <li>Personal Development</li>
+              <li>Social Sciences</li>
+              <li>Language Learning</li>
+              <li>Arts and Humanities</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Earn a professional certificate</div>
+            <ul>
+              <li>Business</li>
+              <li>Computer Science</li>
+              <li>Data Science</li>
+              <li>Information Technology</li>
+            </ul>
+            <div class="courses-head sub">In- Demand careers</div>
+            <ul>
+              <li>Data Scientist</li>
+              <li>Full Stack Web Developer</li>
+              <li>Cloud Engineer</li>
+              <li>Project Manager</li>
+              <li>Game Developer</li>
+              <li>See all Career Accelerators</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Explore Trending Skills</div>
+            <ul>
+              <li>Python</li>
+              <li>Artificial Intelligence</li>
+              <li>Excel</li>
+              <li>Machine Learning</li>
+              <li>SQL</li>
+              <li>Project Management</li>
+              <li>Power BI</li>
+              <li>Marketing</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Subjects</div>
+            <ul>
+              <li>Cloud computing</li>
+              <li>Code foundations</li>
+              <li>Cybersecurity</li>
+              <li>Data visualization</li>
+              <li>Developer tools</li>
+              <li>DevOps</li>
+              <li>Game development</li>
+              <li>Math</li>
+              <li>Mobile development</li>
+              <li>Web design</li>
+              <li>Web development</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a href="learning.html">Live Learning</a></li>
+    <li><a href="plans.html">Plans& Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li class="active"><a href="contact.html">Contact</a></li>
+    <li><button class="btn login">Log In</button></li>
+    <li><button class="btn signup">Sign Up</button></li>
+  </ul>
+  <div class="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
+ <div class="popup-overlay" id="loginPopup">
+    <div class="popup-card">
+      <span class="close" onclick="closePopup('loginPopup')">&times;</span>
+      <div class="popup-img">
+        <div class="diamond-bg">
+          <img src="images/login.jpg" alt="side-img"/>
+          <span class="circle circle1"></span>
+          <span class="circle circle2"></span>
+          <span class="circle circle3"></span>
+          <span class="circle circle4"></span>
+        </div>
+      </div>
+      <div class="popup-content">
+        <h2>Log in to continue your learning journey</h2>
+        <input type="email" placeholder="Enter email"/>
+        <button class="main-btn">Continue With Mail</button>
+        <div class="divider">Other Log in Options</div>
+        <div class="socials">
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/google-logo.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" width="20"></button>
+        </div>
+        <div class="action-link">
+          Don’t Have an account? <span class="link" onclick="showPopup('signupPopup')">Sign Up</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Popup -->
+  <div class="popup-overlay" id="signupPopup">
+    <div class="popup-card">
+      <span class="close" onclick="closePopup('signupPopup')">&times;</span>
+      <div class="popup-img">
+        <div class="diamond-bg">
+          <img src="images/login.jpg" alt="side-img"/>
+          <span class="circle circle1"></span>
+          <span class="circle circle2"></span>
+          <span class="circle circle3"></span>
+          <span class="circle circle4"></span>
+        </div>
+      </div>
+      <div class="popup-content">
+        <h2>Sign in to continue your learning journey</h2>
+        <input type="text" placeholder="Enter First Name"/>
+        <input type="text" placeholder="Enter Last Name"/>
+        <input type="email" placeholder="Enter email id"/>
+        <button class="main-btn">Sign In</button>
+        <div class="action-link">
+          Already have an account? <span class="link" onclick="showPopup('loginPopup')">Log In</span>
+        </div>
+        <div class="divider">Other Sign in Options</div>
+        <div class="socials">
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/google-logo.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" width="20"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="contact-section">
+    <h2>Contact us</h2>
+    <p class="subtitle">The quickest way to get in touch with us is by using the contact information below.</p>
+    <div class="contact-box">
+      <svg width="100%" height="100%" class="curved-border">
+        <rect rx="30" ry="30" width="100%" height="100%" stroke="#222" fill="none" stroke-width="2"/>
+      </svg>
+      <div class="contact-content">
+        <p><span class="label">Contact:</span> <a href="tel:281738926">281738926</a></p>
+        <p><span class="label">Email:</span> <a href="mailto:support@webwave.cpm">support@webwave.cpm</a></p>
+        <p><a href="#">Help Centre</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="office-section">
+    <h2>Our Office</h2>
+    <div class="office-locations">
+      <div class="office">
+        <img src="images/contact1.jpg" alt="Mumbai Office">
+        <p class="office-location">Mumbai, India</p>
+      </div>
+      <div class="office">
+        <img src="images/contact2.png" alt="San Francisco Office">
+        <p class="office-location">San Francisco, CA</p>
+      </div>
+      <div class="office">
+        <img src="images/contact3.jpg" alt="Gurgaon Office">
+        <p class="office-location">Gurgaon, India</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="origins-section">
+    <h2>Our origins</h2>
+    <p>
+      Growing up in a small Turkish village, Udemy founder Eren Bali had few educational opportunities — until he got a computer. Fueled by his dream to compete in mathematics, he used the internet to learn his way to a silver medal in the International Math Olympiad.
+    </p>
+    <p>
+      After learning online changed his life, Eren partnered with co-founders Oktay Caglar and Gagan Biyani to achieve a common goal: to make quality education accessible to all.
+    </p>
+  </section>
+  <footer class="footer-nav">
+  <div class="footer-row">
+    <div class="footer-col">
+      <div class="footer-title">About</div>
+      <ul>
+        <li>About us</li>
+        <li>Careers</li>
+        <li>Contact us</li>
+        <li>Blog</li>
+        <li>Investors</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">In- Demand careers</div>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Subjects</div>
+      <ul>
+        <li>AI</li>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Computer science</li>
+        <li>Cybersecurity</li>
+        <li>Data analytics</li>
+        <li>Data science</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>IT</li>
+        <li>Machine learning</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Discover Webwave</div>
+      <ul>
+        <li>Get the app</li>
+        <li>Teach on webwave</li>
+        <li>Plans and Pricing</li>
+        <li>Affiliate</li>
+        <li>Help and Support</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Legal & Accessibility</div>
+      <ul>
+        <li>Accessibility statement</li>
+        <li>Privacy policy</li>
+        <li>Sitemap</li>
+        <li>Terms</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

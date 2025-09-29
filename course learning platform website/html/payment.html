@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout & Payment Popup</title>
+  <link rel="stylesheet" href="css/header.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .checkout-container {
+      max-width: 1200px;
+      margin: 80px auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 68px;
+    }
+    .checkout-left {
+      flex: 2;
+    }
+    .checkout-right {
+      flex: 1;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 2px 13px #0001;
+      padding: 38px 35px;
+      min-width: 360px;
+      position: relative;
+      border: 1.5px solid #2222;
+    }
+    .checkout-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #161d01;
+      letter-spacing: 0.02px;
+    }
+    .checkout-sub {
+      color: #555;
+      font-size: 1.09rem;
+      margin-bottom: 38px;
+      font-weight: 500;
+    }
+    .payment-icons {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 42px;
+    }
+    .payment-icons img {
+      height: 48px;
+      background: #fff;
+      border-radius: 10px;
+      object-fit: contain;
+      border: 1.5px solid #ddd;
+      padding: 8px;
+    }
+    .checkout-actions {
+      display: flex;
+      gap: 40px;
+      margin-top: 22px;
+    }
+    .checkout-btn,
+    .pay-btn {
+      padding: 15px 50px;
+      font-size: 1.18rem;
+      border-radius: 30px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      transition: background 0.21s, color 0.21s;
+    }
+    .checkout-btn {
+      background: #767676;
+      color: #fff;
+      min-width: 122px;
+    }
+    .checkout-btn:hover {
+      background: #555;
+    }
+    .pay-btn, .make-payment-btn {
+      background: #1c9442;
+      color: #fff;
+    }
+    .pay-btn:hover, .make-payment-btn:hover {
+      background: #145c27;
+    }
+    .checkout-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 9px;
+      color: #222;
+    }
+    .checkout-card-details {
+      color: #222;
+      font-size: 1.12rem;
+      margin-bottom: 21px;
+      font-weight: 450;
+    }
+    .cart-remove {
+      color: #259243;
+      font-size: 1.06rem;
+      text-decoration: underline;
+      margin-bottom: 8px;
+      cursor: pointer;
+      margin-top: -2px;
+      display: inline-block;
+      font-weight: 500;
+      letter-spacing: 0.02px;
+    }
+    .checkout-amounts {
+      margin: 22px 0 18px 0;
+      font-size: 1.17rem;
+      font-weight: 600;
+      color: #141;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .checkout-right .pay-btn {
+      display: block; width: 100%; margin-top: 30px;
+    }
+
+    /* Popup/Modal */
+    .pay-modal-backdrop {
+      display: none;
+      position: fixed;
+      z-index: 900;
+      inset: 0;
+      background: rgba(0,42,73,0.15);
+    }
+    .pay-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      background: #0873b7;
+      border-radius: 18px;
+      min-width: 390px;
+      width: 550px;
+      box-shadow: 0 7px 33px rgba(0,0,0,.23);
+      animation: payPopupIn 0.22s;
+      color: #fff;
+      text-align: center;
+      padding: 0;
+      overflow: hidden;
+    }
+    @keyframes payPopupIn {
+      from { opacity:.3; transform:translate(-50%,-56%) scale(.97); }
+      to   { opacity:1; transform:translate(-50%,-50%) scale(1); }
+    }
+    .pay-modal.active,
+    .pay-modal-backdrop.active { display: block; }
+    .pay-modal .pay-top {
+      padding: 44px 0 17px 0;
+      font-size: 2.08rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      position: relative;
+      z-index: 2;
+    }
+    .pay-modal .pay-circle {
+      width: 66px; height: 66px;
+      border-radius: 50%;
+      background: #29db90;
+      margin: 0 auto 22px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 2px 13px #0c8a47;
+      position: relative;
+      z-index: 2;
+    }
+    .pay-modal .pay-circles-bg {
+      position: absolute;
+      top: -60px; left: -70px;
+      width: 120%; height: 330px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .pay-modal .pay-circles-bg div {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.14;
+      animation: payCirBg 12s infinite linear alternate;
+    }
+    .pay-modal .pay-circles-bg .c1 { width:160px; height:160px; left:70px; top:38px;}
+    .pay-modal .pay-circles-bg .c2 { width:110px; height:110px; left:280px; top:7px;}
+    .pay-modal .pay-circles-bg .c3 { width:90px; height:90px; left:390px; top:120px;}
+    @keyframes payCirBg { from{opacity:.09;} to{opacity:.17;} }
+
+    .pay-modal .pay-mid {
+      font-size: 1.23rem;
+      margin: 37px 49px 0 49px;
+      font-weight: 400;
+      color: #ebf6ff;
+      position: relative;
+      z-index: 2;
+    }
+    .pay-modal .pay-mid strong { font-weight: bold; color: #fff;}
+    .pay-modal .pay-mid b { font-weight: 700; color: #ffe;}
+    .pay-modal .pay-btn {
+      background: #000; color: #fff;
+      margin: 38px auto 36px auto;
+      padding: 15px 63px;
+      font-size: 1.23rem;
+      border-radius: 30px;
+      box-shadow: 0 3px 9px #0031;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-weight: 800;
+      display: block;
+    }
+    .pay-modal .pay-btn:hover {
+      background: #404850;
+      color: #d6d7f1;
+    }
+@media (max-width: 1024px) {
+  .checkout-container {
+    gap: 40px;
+    margin: 50px auto;
+    padding: 0 20px;
+  }
+  .checkout-title {
+    font-size: 1.8rem;
+  }
+  .checkout-sub {
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+  .checkout-right {
+    min-width: 300px;
+    padding: 28px 25px;
+  }
+  .checkout-actions {
+    gap: 25px;
+  }
+  .checkout-btn, .pay-btn {
+    padding: 13px 35px;
+    font-size: 1rem;
+  }
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  .checkout-container {
+    flex-direction: column;
+    gap: 30px;
+    margin: 40px auto;
+    padding: 0 15px;
+  }
+  .checkout-left, .checkout-right {
+    width: 100%;
+    flex: unset;
+  }
+  .checkout-right {
+    min-width: unset;
+    padding: 25px 22px;
+  }
+  .checkout-title {
+    font-size: 1.6rem;
+  }
+  .checkout-sub {
+    font-size: 0.95rem;
+  }
+  .checkout-actions {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .checkout-btn, .pay-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 25px;
+    font-size: 1.05rem;
+  }
+  .payment-icons {
+    gap: 18px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .payment-icons img {
+    height: 40px;
+    padding: 6px;
+  }
+  .checkout-amounts {
+    font-size: 1rem;
+  }
+
+  /* Pay Modal */
+  .pay-modal {
+    width: 90%;
+    min-width: unset;
+    padding: 20px 15px;
+  }
+  .pay-modal .pay-top {
+    font-size: 1.7rem;
+    padding: 30px 0 14px 0;
+  }
+  .pay-modal .pay-circle {
+    width: 56px;
+    height: 56px;
+    font-size: 2rem;
+  }
+  .pay-modal .pay-mid {
+    font-size: 1.05rem;
+    margin: 25px 20px 0 20px;
+  }
+  .pay-modal .pay-btn {
+    padding: 12px 40px;
+    font-size: 1.05rem;
+  }
+}
+
+/* Small Mobile (max 480px) */
+@media (max-width: 480px) {
+  .checkout-container {
+    margin: 30px auto;
+    padding: 0 12px;
+    gap: 25px;
+  }
+  .checkout-title {
+    font-size: 1.4rem;
+  }
+  .checkout-sub {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+  .checkout-btn, .pay-btn {
+    font-size: 0.95rem;
+    padding: 12px;
+  }
+  .checkout-right {
+    padding: 20px 18px;
+    border-radius: 15px;
+  }
+  .payment-icons img {
+    height: 34px;
+    padding: 5px;
+  }
+  .checkout-card-title {
+    font-size: 1.05rem;
+  }
+  .checkout-card-details {
+    font-size: 1rem;
+  }
+
+  /* Modal */
+  .pay-modal {
+    border-radius: 14px;
+  }
+  .pay-modal .pay-top {
+    font-size: 1.4rem;
+  }
+  .pay-modal .pay-mid {
+    font-size: 0.95rem;
+  }
+  .pay-modal .pay-btn {
+    padding: 11px 25px;
+    font-size: 0.95rem;
+  }
+}    
+  </style>
+</head>
+<body>
+ <nav class="navbar">
+  <div class="nav-left">
+    <span class="logo">
+      <img src="images/logo1.jpg" alt="Logo"/>
+    </span>
+    <input type="text" placeholder="Search courses" class="search" />
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li>
+      <span class="dropdown-trigger" id="coursesDropdownBtn">Courses</span>
+      <div class="courses-dropdown-overlay" id="coursesDropdown">
+        <div class="courses-dropdown-content">
+          <div class="courses-col">
+            <div class="courses-head">Explore Roles</div>
+            <ul>
+              <li>Data Analyst</li>
+              <li>Project Manager</li>
+              <li>Cyber Security Analyst</li>
+              <li>Data Scientist</li>
+              <li>Business Intelligence Analyst</li>
+              <li>Digital Marketing Specialist</li>
+              <li>UI / UX Designer</li>
+              <li>Machine Learning Engineer</li>
+              <li>Social Media Specialist</li>
+              <li>Computer Support Specialist</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Explore Categories</div>
+            <ul>
+              <li>Business</li>
+              <li>Data Science</li>
+              <li>Information Technology</li>
+              <li>Computer Science</li>
+              <li>Life Sciences</li>
+              <li>Physical Science and Engineering</li>
+              <li>Personal Development</li>
+              <li>Social Sciences</li>
+              <li>Language Learning</li>
+              <li>Arts and Humanities</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Earn a professional certificate</div>
+            <ul>
+              <li>Business</li>
+              <li>Computer Science</li>
+              <li>Data Science</li>
+              <li>Information Technology</li>
+            </ul>
+            <div class="courses-head sub">In- Demand careers</div>
+            <ul>
+              <li>Data Scientist</li>
+              <li>Full Stack Web Developer</li>
+              <li>Cloud Engineer</li>
+              <li>Project Manager</li>
+              <li>Game Developer</li>
+              <li>See all Career Accelerators</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Explore Trending Skills</div>
+            <ul>
+              <li>Python</li>
+              <li>Artificial Intelligence</li>
+              <li>Excel</li>
+              <li>Machine Learning</li>
+              <li>SQL</li>
+              <li>Project Management</li>
+              <li>Power BI</li>
+              <li>Marketing</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Subjects</div>
+            <ul>
+              <li>Cloud computing</li>
+              <li>Code foundations</li>
+              <li>Cybersecurity</li>
+              <li>Data visualization</li>
+              <li>Developer tools</li>
+              <li>DevOps</li>
+              <li>Game development</li>
+              <li>Math</li>
+              <li>Mobile development</li>
+              <li>Web design</li>
+              <li>Web development</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a href="learning.html">Live Learning</a></li>
+    <li><a href="plans.html">Plans& Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><button class="btn login">Log In</button></li>
+    <li><button class="btn signup">Sign Up</button></li>
+  </ul>
+  <div class="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
+ <div class="popup-overlay" id="loginPopup">
+    <div class="popup-card">
+      <span class="close" onclick="closePopup('loginPopup')">&times;</span>
+      <div class="popup-img">
+        <div class="diamond-bg">
+          <img src="images/login.jpg" alt="side-img"/>
+          <span class="circle circle1"></span>
+          <span class="circle circle2"></span>
+          <span class="circle circle3"></span>
+          <span class="circle circle4"></span>
+        </div>
+      </div>
+      <div class="popup-content">
+        <h2>Log in to continue your learning journey</h2>
+        <input type="email" placeholder="Enter email"/>
+        <button class="main-btn">Continue With Mail</button>
+        <div class="divider">Other Log in Options</div>
+        <div class="socials">
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/google-logo.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" width="20"></button>
+        </div>
+        <div class="action-link">
+          Don’t Have an account? <span class="link" onclick="showPopup('signupPopup')">Sign Up</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Popup -->
+  <div class="popup-overlay" id="signupPopup">
+    <div class="popup-card">
+      <span class="close" onclick="closePopup('signupPopup')">&times;</span>
+      <div class="popup-img">
+        <div class="diamond-bg">
+          <img src="images/login.jpg" alt="side-img"/>
+          <span class="circle circle1"></span>
+          <span class="circle circle2"></span>
+          <span class="circle circle3"></span>
+          <span class="circle circle4"></span>
+        </div>
+      </div>
+      <div class="popup-content">
+        <h2>Sign in to continue your learning journey</h2>
+        <input type="text" placeholder="Enter First Name"/>
+        <input type="text" placeholder="Enter Last Name"/>
+        <input type="email" placeholder="Enter email id"/>
+        <button class="main-btn">Sign In</button>
+        <div class="action-link">
+          Already have an account? <span class="link" onclick="showPopup('loginPopup')">Log In</span>
+        </div>
+        <div class="divider">Other Sign in Options</div>
+        <div class="socials">
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/google-logo.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" width="20"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="checkout-container">
+    <div class="checkout-left">
+      <div class="checkout-title">Checkout</div>
+      <div class="checkout-sub">All fields are required</div>
+      <div class="payment-icons">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Paypal_2014_logo.png" alt="Paypal" />
+        <img src="images/payment2.png" alt="Net Banking" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa" />
+        <img src="images/payment4.jpg" alt="UPI" />
+      </div>
+      <div class="checkout-actions">
+        <button class="checkout-btn">Back</button>
+        <button class="make-payment-btn">Make payment</button>
+      </div>
+    </div>
+    <div class="checkout-right">
+      <div class="checkout-card-title">IBM Data Analyst Professional Certificate<br><span style="font-size:0.97rem; font-weight:400;">by IBM</span></div>
+      <div class="cart-remove">Remove from Cart</div>
+      <hr style="margin:18px 0;">
+      <div class="checkout-card-details">
+        3 Months of Access:
+      </div>
+      <div class="checkout-amounts">
+        <span>₹8,418</span>
+        <span style="font-size:1.04rem; color:#222;">Total: ₹8,418</span>
+      </div>
+      <hr style="margin:18px 0 12px 0;">
+      <button class="pay-btn">Pay</button>
+    </div>
+  </div>
+
+  <!-- Success Popup Modal -->
+  <div class="pay-modal-backdrop" id="payModalBackdrop"></div>
+  <div class="pay-modal" id="payModal" tabindex="-1">
+    <div class="pay-circles-bg">
+      <div class="c1"></div>
+      <div class="c2"></div>
+      <div class="c3"></div>
+    </div>
+    <div class="pay-top">Thank you for choosing us</div>
+    <div class="pay-circle">✔</div>
+    <div class="pay-mid">
+      Congrats! Start your new learning with us.<br>
+      Material and meeting link will be send to your personal email<br>
+      <b>Your class will be start at Jul 28th, 2025</b>
+    </div>
+    <button class="pay-btn" id="payBackBtn">Back</button>
+  </div>
+<footer class="footer-nav">
+  <div class="footer-row">
+    <div class="footer-col">
+      <div class="footer-title">About</div>
+      <ul>
+        <li>About us</li>
+        <li>Careers</li>
+        <li>Contact us</li>
+        <li>Blog</li>
+        <li>Investors</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">In- Demand careers</div>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Subjects</div>
+      <ul>
+        <li>AI</li>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Computer science</li>
+        <li>Cybersecurity</li>
+        <li>Data analytics</li>
+        <li>Data science</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>IT</li>
+        <li>Machine learning</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Discover Webwave</div>
+      <ul>
+        <li>Get the app</li>
+        <li>Teach on webwave</li>
+        <li>Plans and Pricing</li>
+        <li>Affiliate</li>
+        <li>Help and Support</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Legal & Accessibility</div>
+      <ul>
+        <li>Accessibility statement</li>
+        <li>Privacy policy</li>
+        <li>Sitemap</li>
+        <li>Terms</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+  <script>
+    // Payment Modal Open/Close
+    const payBtn = document.querySelector('.pay-btn');
+    const payModal = document.getElementById('payModal');
+    const payBackdrop = document.getElementById('payModalBackdrop');
+    const payBackBtn = document.getElementById('payBackBtn');
+
+    function openPayModal() {
+      payModal.classList.add('active');
+      payBackdrop.classList.add('active');
+      document.body.style.overflow = "hidden";
+      payModal.focus();
+    }
+    function closePayModal() {
+      payModal.classList.remove('active');
+      payBackdrop.classList.remove('active');
+      document.body.style.overflow = "";
+    }
+    payBtn.addEventListener('click', openPayModal);
+    payBackBtn.addEventListener('click', closePayModal);
+    payBackdrop.addEventListener('click', closePayModal);
+    window.addEventListener('keydown', e => {
+      if(e.key === "Escape") closePayModal();
+    });
+  </script>
+<script src="js/script.js"></script>
+</body>
+</html>

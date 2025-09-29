@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Career Resources</title>
+   <link rel="stylesheet" href="css/header.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: #fff;
+  margin: 0;
+  padding: 0;
+}
+.roles-container {
+      max-width: 1400px;
+      margin: 56px auto 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 42px;
+      justify-content: center;
+    }
+    @media (max-width: 1000px) {
+      .roles-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 700px) {
+      .roles-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    .role-card {
+      position: relative;
+      background: #fff;
+      border-radius: 23px;
+      border: 1.5px solid #222;
+      padding: 34px 25px 24px 25px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow 0.17s;
+      min-height: 440px;
+    }
+    .role-card:hover {
+      box-shadow: 0 7px 24px #0289ad14;
+      border-color: #1a82e2;
+    }
+    .role-svg-bg {
+      position: absolute;
+      top: 28px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 160px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .role-img {
+      width: 140px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 46px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 8px;
+      margin-top: 38px;
+    }
+    .role-content {
+      position: relative;
+      z-index: 3;
+      margin-top: 18px;
+      text-align: left;
+      width: 100%;
+      padding-bottom: 0;
+    }
+    .role-title {
+      font-size: 1.21rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: #181818;
+    }
+    .role-desc {
+      font-size: 1.05rem;
+      color: #313a38;
+      margin-bottom: 11px;
+    }
+    .if-like {
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .salary {
+      margin-top: 6px;
+      font-weight: 600;
+      font-size: 1.03rem;
+    }
+    .credentials {
+      margin-top: 12px;
+    }
+    .credentials-title {
+      font-weight:700; margin-bottom: 4px;
+    }
+    .credentials a {
+      display: block;
+      color: #0777c8;
+      text-decoration: none;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .credentials a:hover {
+      text-decoration: underline;
+    }
+.career-container {
+  max-width: 1500px;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+.career-container h1 {
+  font-size: 2.2rem;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.tab {
+  padding: 10px 28px;
+  border: 1px solid black;
+  background: #fff;
+  color: black;
+  font-size: 1.2rem;
+  border-radius: 28px;
+  cursor: pointer;
+  font-weight: 500;
+  outline: none;
+  transition: 0.2s;
+}
+
+.tab.active,
+.tab:hover {
+  background: #0064A7;
+  color: #fff;
+  border: none;
+}
+
+.card-row {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: #258242;
+  color: #fff;
+  border-radius: 38px;
+  padding: 30px 32px;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.03);
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card h2 {
+  font-size: 1.45rem;
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.card p {
+  font-size: 1.13rem;
+  line-height: 1.45;
+  margin-bottom: 28px;
+}
+
+.date {
+  margin-top: auto;
+  font-size: 1.12rem;
+  color: #eee;
+  letter-spacing: 0.02em;
+}
+
+.show-more {
+  margin-top: 30px;
+  padding: 20px 48px;
+  font-size: 1.4rem;
+  background: #0064A7;
+  color: #fff;
+  border-radius: 38px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background 0.2s;
+}
+
+.show-more:hover {
+  background: white;
+  color: black;
+  border: 1px solid black;
+}
+.webwave-box {
+  background: #33d477;
+  border-radius: 38px;
+  padding: 60px 0 60px 0;
+  margin: 40px auto;
+  max-width: 95vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.webwave-question {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #181818;
+  margin-bottom: 44px;
+  text-align: center;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+.webwave-options {
+  display: flex;
+  gap: 38px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.webwave-btn {
+  padding: 10px 22px;
+  font-size: 1.15rem;
+  border-radius: 8px;
+  border: 2px solid #181818;
+  background: #fff;
+  color: #181818;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: box-shadow 0.18s;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+.webwave-btn:hover {
+  box-shadow: 0 2px 18px rgba(0,0,0,0.12);
+}
+@media (max-width: 1024px) {
+  .webwave-box {
+    padding: 40px 20px;
+  }
+
+  .webwave-question {
+    font-size: 1.8rem;
+    margin-bottom: 32px;
+  }
+
+  .webwave-options {
+    gap: 24px;
+  }
+
+  .webwave-btn {
+    font-size: 1.05rem;
+    padding: 10px 18px;
+  }
+}
+
+/* Mobile (up to 600px) */
+@media (max-width: 600px) {
+  .webwave-box {
+    padding: 30px 15px;
+    border-radius: 20px;
+  }
+
+  .webwave-question {
+    font-size: 1.4rem;
+    margin-bottom: 24px;
+  }
+
+  .webwave-options {
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    align-items: center;
+  }
+
+  .webwave-btn {
+    width: 100%;
+    max-width: 280px;
+    font-size: 1rem;
+    padding: 12px 0;
+  }
+}
+.shows-more {
+  margin-top: 30px;
+  padding: 20px 48px;
+  font-size: 1.4rem;
+  background: #167C41;
+  color: #fff;
+  border-radius: 38px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background 0.2s;
+}
+
+.shows-more:hover {
+  background: white;
+  color: black;
+  border: 1px solid black;
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+  <div class="nav-left">
+    <span class="logo">
+      <img src="images/logo1.jpg" alt="Logo"/>
+    </span>
+    <input type="text" placeholder="Search courses" class="search" />
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li>
+      <span class="dropdown-trigger" id="coursesDropdownBtn">Courses</span>
+      <div class="courses-dropdown-overlay" id="coursesDropdown">
+        <div class="courses-dropdown-content">
+          <div class="courses-col">
+            <div class="courses-head">Explore Roles</div>
+            <ul>
+              <li>Data Analyst</li>
+              <li>Project Manager</li>
+              <li>Cyber Security Analyst</li>
+              <li>Data Scientist</li>
+              <li>Business Intelligence Analyst</li>
+              <li>Digital Marketing Specialist</li>
+              <li>UI / UX Designer</li>
+              <li>Machine Learning Engineer</li>
+              <li>Social Media Specialist</li>
+              <li>Computer Support Specialist</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Explore Categories</div>
+            <ul>
+              <li>Business</li>
+              <li>Data Science</li>
+              <li>Information Technology</li>
+              <li>Computer Science</li>
+              <li>Life Sciences</li>
+              <li>Physical Science and Engineering</li>
+              <li>Personal Development</li>
+              <li>Social Sciences</li>
+              <li>Language Learning</li>
+              <li>Arts and Humanities</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Earn a professional certificate</div>
+            <ul>
+              <li>Business</li>
+              <li>Computer Science</li>
+              <li>Data Science</li>
+              <li>Information Technology</li>
+            </ul>
+            <div class="courses-head sub">In- Demand careers</div>
+            <ul>
+              <li>Data Scientist</li>
+              <li>Full Stack Web Developer</li>
+              <li>Cloud Engineer</li>
+              <li>Project Manager</li>
+              <li>Game Developer</li>
+              <li>See all Career Accelerators</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Explore Trending Skills</div>
+            <ul>
+              <li>Python</li>
+              <li>Artificial Intelligence</li>
+              <li>Excel</li>
+              <li>Machine Learning</li>
+              <li>SQL</li>
+              <li>Project Management</li>
+              <li>Power BI</li>
+              <li>Marketing</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Subjects</div>
+            <ul>
+              <li>Cloud computing</li>
+              <li>Code foundations</li>
+              <li>Cybersecurity</li>
+              <li>Data visualization</li>
+              <li>Developer tools</li>
+              <li>DevOps</li>
+              <li>Game development</li>
+              <li>Math</li>
+              <li>Mobile development</li>
+              <li>Web design</li>
+              <li>Web development</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li class="active"><a href="learning.html">Live Learning</a></li>
+    <li><a href="plans.html">Plans& Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><button class="btn login">Log In</button></li>
+    <li><button class="btn signup">Sign Up</button></li>
+  </ul>
+  <div class="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
+ <div class="popup-overlay" id="loginPopup">
+    <div class="popup-card">
+      <span class="close" onclick="closePopup('loginPopup')">&times;</span>
+      <div class="popup-img">
+        <div class="diamond-bg">
+          <img src="images/login.jpg" alt="side-img"/>
+          <span class="circle circle1"></span>
+          <span class="circle circle2"></span>
+          <span class="circle circle3"></span>
+          <span class="circle circle4"></span>
+        </div>
+      </div>
+      <div class="popup-content">
+        <h2>Log in to continue your learning journey</h2>
+        <input type="email" placeholder="Enter email"/>
+        <button class="main-btn">Continue With Mail</button>
+        <div class="divider">Other Log in Options</div>
+        <div class="socials">
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/google-logo.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" width="20"></button>
+        </div>
+        <div class="action-link">
+          Don’t Have an account? <span class="link" onclick="showPopup('signupPopup')">Sign Up</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Popup -->
+  <div class="popup-overlay" id="signupPopup">
+    <div class="popup-card">
+      <span class="close" onclick="closePopup('signupPopup')">&times;</span>
+      <div class="popup-img">
+        <div class="diamond-bg">
+          <img src="images/login.jpg" alt="side-img"/>
+          <span class="circle circle1"></span>
+          <span class="circle circle2"></span>
+          <span class="circle circle3"></span>
+          <span class="circle circle4"></span>
+        </div>
+      </div>
+      <div class="popup-content">
+        <h2>Sign in to continue your learning journey</h2>
+        <input type="text" placeholder="Enter First Name"/>
+        <input type="text" placeholder="Enter Last Name"/>
+        <input type="email" placeholder="Enter email id"/>
+        <button class="main-btn">Sign In</button>
+        <div class="action-link">
+          Already have an account? <span class="link" onclick="showPopup('loginPopup')">Log In</span>
+        </div>
+        <div class="divider">Other Sign in Options</div>
+        <div class="socials">
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/google-logo.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" width="20"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="roles-container">
+    <!-- CARD 1 -->
+    <div class="role-card">
+      <div class="role-svg-bg">
+        <svg width="100%" height="160" viewBox="0 0 330 160" fill="none">
+          <path d="M0 120 Q80 40 170 110 Q230 151 330 90 L330 160 L0 160 Z" fill="#1992de" />
+          <path d="M35 134 Q90 74 170 120 Q242 155 298 120" fill="none" stroke="#0366a2" stroke-width="26" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <a href="dataanalyst.html"><img src="images/course1.png" alt="Data Analyst" class="role-img" /></a>
+      <div class="role-content">
+        <div class="role-title">Data Analyst</div>
+        <div class="role-desc">A Data Analyst collects, cleans, and interprets data to provide actionable insights. They use tools like Excel, SQL, and Tableau to analyze trends.</div>
+        <div class="if-like">If you like: <span style="font-weight:400">Analyzing data to find insights, creating reports and visualizations</span></div>
+        <div class="salary">₹301,502 median salary<br>23,576 jobs available</div>
+        <div class="credentials">
+          <div class="credentials-title">Credentials</div>
+          <a href="#">IBM data analyst</a>
+          <a href="#">Meta data analyst</a>
+          <a href="#">+5 more</a>
+        </div>
+      </div>
+    </div>
+    <!-- CARD 2 -->
+    <div class="role-card">
+      <div class="role-svg-bg">
+        <svg width="100%" height="160" viewBox="0 0 330 160" fill="none">
+          <path d="M0 120 Q60 40 160 110 Q230 151 330 90 L330 160 L0 160 Z" fill="#18c16b"/>
+          <path d="M35 134 Q90 74 170 120 Q242 155 298 120" fill="none" stroke="#068742" stroke-width="26" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <img src="images/learning3.png" alt="Project Manager" class="role-img" />
+      <div class="role-content">
+        <div class="role-title">Project Manager</div>
+        <div class="role-desc">A Project Manager plans, coordinates, and delivers projects on time and within budget. They manage resources, risks, and stakeholder communications.</div>
+        <div class="if-like">If you like: <span style="font-weight:400">Planning and executing projects, managing resources and timelines</span></div>
+        <div class="salary">₹301,502 median salary<br>23,576 jobs available</div>
+        <div class="credentials">
+          <div class="credentials-title">Credentials</div>
+          <a href="#">Google project management</a>
+          <a href="#">Microsoft project management</a>
+          <a href="#">+5 more</a>
+        </div>
+      </div>
+    </div>
+    <!-- CARD 3 -->
+    <div class="role-card">
+      <div class="role-svg-bg">
+        <svg width="100%" height="160" viewBox="0 0 330 160" fill="none">
+          <path d="M0 120 Q80 40 170 110 Q230 151 330 90 L330 160 L0 160 Z" fill="#1992de"/>
+          <path d="M35 134 Q90 74 170 120 Q242 155 298 120" fill="none" stroke="#0366a2" stroke-width="26" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <img src="images/learning2.png" alt="Graphic Designer" class="role-img" />
+      <div class="role-content">
+        <div class="role-title">Graphic Designer</div>
+        <div class="role-desc">A Graphic Designer creates visual concepts to communicate ideas that inspire, inform, or captivate consumers.</div>
+        <div class="if-like">If you like: <span style="font-weight:400">Creating visually appealing designs and using design software</span></div>
+        <div class="salary">₹301,502 median salary<br>23,576 jobs available</div>
+        <div class="credentials">
+          <div class="credentials-title">Credentials</div>
+          <a href="#">Adobe graphic designer</a>
+          <a href="#">Graphic design</a>
+          <a href="#">+5 more</a>
+        </div>
+      </div>
+    </div>
+    <!-- CARD 4 -->
+    <div class="role-card">
+      <div class="role-svg-bg">
+        <svg width="100%" height="160" viewBox="0 0 330 160" fill="none">
+          <path d="M0 120 Q80 40 170 110 Q230 151 330 90 L330 160 L0 160 Z" fill="#2ab963"/>
+          <path d="M35 134 Q90 74 170 120 Q242 155 298 120" fill="none" stroke="#058b3c" stroke-width="26" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <img src="images/learning3.png" alt="Data Scientist" class="role-img" />
+      <div class="role-content">
+        <div class="role-title">Data Scientist</div>
+        <div class="role-desc">A Data Scientist analyzes large datasets to uncover insights and solve complex problems.</div>
+        <div class="if-like">If you like: <span style="font-weight:400">Analyzing complex datasets, developing machine learning models</span></div>
+        <div class="salary">₹301,502 median salary<br>23,576 jobs available</div>
+        <div class="credentials">
+          <div class="credentials-title">Credentials</div>
+          <a href="#">IBM data science</a>
+          <a href="#">Meta data science</a>
+          <a href="#">+5 more</a>
+        </div>
+      </div>
+    </div>
+    <!-- CARD 5 -->
+    <div class="role-card">
+      <div class="role-svg-bg">
+        <svg width="100%" height="160" viewBox="0 0 330 160" fill="none">
+          <path d="M0 120 Q60 40 160 110 Q230 151 330 90 L330 160 L0 160 Z" fill="#197edb"/>
+          <path d="M35 134 Q90 74 170 120 Q242 155 298 120" fill="none" stroke="#08589a" stroke-width="26" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <img src="images/learning2.png" alt="Digital Marketing Specialist" class="role-img" />
+      <div class="role-content">
+        <div class="role-title">Digital Marketing Specialist</div>
+        <div class="role-desc">A Digital Marketing Specialist creates and manages online campaigns to drive engagement and conversions.</div>
+        <div class="if-like">If you like: <span style="font-weight:400">Creating online marketing campaigns, analyzing digital data</span></div>
+        <div class="salary">₹301,502 median salary<br>23,576 jobs available</div>
+        <div class="credentials">
+          <div class="credentials-title">Credentials</div>
+          <a href="#">Google digital marketing specialist</a>
+          <a href="#">IBM digital marketing and growth hacking</a>
+          <a href="#">+5 more</a>
+        </div>
+      </div>
+    </div>
+    <!-- CARD 6 -->
+    <div class="role-card">
+      <div class="role-svg-bg">
+        <svg width="100%" height="160" viewBox="0 0 330 160" fill="none">
+          <path d="M0 120 Q80 40 170 110 Q230 151 330 90 L330 160 L0 160 Z" fill="#18c16b"/>
+          <path d="M35 134 Q90 74 170 120 Q242 155 298 120" fill="none" stroke="#068742" stroke-width="26" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <img src="images/learning1.png" alt="Machine Learning Engineer" class="role-img" />
+      <div class="role-content">
+        <div class="role-title">Machine Learning Engineer</div>
+        <div class="role-desc">A Machine Learning Engineer builds and optimizes algorithms that enable computers to learn from data.</div>
+        <div class="if-like">If you like: <span style="font-weight:400">Developing machine learning models, working with large datasets</span></div>
+        <div class="salary">₹301,502 median salary<br>23,576 jobs available</div>
+        <div class="credentials">
+          <div class="credentials-title">Credentials</div>
+          <a href="#">Machine learning</a>
+          <a href="#">AI agent developer</a>
+          <a href="#">+5 more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="shows-more">Show More</button>
+<div class="webwave-box">
+  <h2 class="webwave-question">What brings you to webwave today?</h2>
+  <div class="webwave-options">
+    <button class="webwave-btn">Start my carrer</button>
+    <button class="webwave-btn">Change my carrer</button>
+    <button class="webwave-btn">Grow in my current role</button>
+    <button class="webwave-btn">Explore topics outside of work</button>
+  </div>
+</div>
+  <div class="career-container">
+    <h1>Career resources</h1>
+    <div class="tab-buttons">
+      <button class="tab active">General</button>
+      <button class="tab">Skills</button>
+      <button class="tab">Carrer advice</button>
+      <button class="tab">Carrer path planning</button>
+    </div>
+    <div class="card-row">
+      <div class="card">
+        <h2>What Does a Data Analyst Do? Your 2025 Career Guide</h2>
+        <p>
+          A data analyst gathers, cleans, and studies data sets to help solve problems. Here's how you can start on a path to become one. Data analysts work in many industries, including business, finance, criminal justice, science, medicine, and government.
+        </p>
+        <span class="date">May 31, 2025</span>
+      </div>
+      <div class="card">
+        <h2>What Is a Project Manager? A Career Guide</h2>
+        <p>
+          Discover the key skills, salary expectations, qualifications, and compelling reasons to pursue a dynamic and versatile career in project management.
+        </p>
+        <span class="date">May 31, 2025</span>
+      </div>
+      <div class="card">
+        <h2>What Does a Web Developer Do?</h2>
+        <p>
+          Learn more about web developers' critical role in the tech industry and how you can get started creating layouts, understanding color theory, and using web design software.
+        </p>
+        <span class="date">May 31, 2025</span>
+      </div>
+      <div class="card">
+        <h2>What Does a UX Designer Do?</h2>
+        <p>
+          Learn what user experience (UX) design entails, the essential skills needed, and the tasks of a UX designer. This article provides a comprehensive guide to a career in UX design, highlighting popular roles and offering steps to build a strong foundation.
+        </p>
+        <span class="date">May 31, 2025</span>
+      </div>
+    </div>
+    <button class="show-more">Show More</button>
+  </div>
+  <footer class="footer-nav">
+  <div class="footer-row">
+    <div class="footer-col">
+      <div class="footer-title">About</div>
+      <ul>
+        <li>About us</li>
+        <li>Careers</li>
+        <li>Contact us</li>
+        <li>Blog</li>
+        <li>Investors</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">In- Demand careers</div>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Subjects</div>
+      <ul>
+        <li>AI</li>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Computer science</li>
+        <li>Cybersecurity</li>
+        <li>Data analytics</li>
+        <li>Data science</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>IT</li>
+        <li>Machine learning</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Discover Webwave</div>
+      <ul>
+        <li>Get the app</li>
+        <li>Teach on webwave</li>
+        <li>Plans and Pricing</li>
+        <li>Affiliate</li>
+        <li>Help and Support</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Legal & Accessibility</div>
+      <ul>
+        <li>Accessibility statement</li>
+        <li>Privacy policy</li>
+        <li>Sitemap</li>
+        <li>Terms</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>

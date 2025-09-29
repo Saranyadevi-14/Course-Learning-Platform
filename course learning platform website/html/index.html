@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Home</title>
+  <link rel="stylesheet" href="css/header.css"/>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<nav class="navbar">
+  <div class="nav-left">
+    <span class="logo">
+      <img src="images/logo1.jpg" alt="Logo"/>
+    </span>
+    <input type="text" placeholder="Search courses" class="search" />
+  </div>
+  <ul class="nav-links">
+    <li class="active"><a href="index.html">Home</a></li>
+    <li>
+      <span class="dropdown-trigger" id="coursesDropdownBtn">Courses</span>
+      <div class="courses-dropdown-overlay" id="coursesDropdown">
+        <div class="courses-dropdown-content">
+          <div class="courses-col">
+            <div class="courses-head">Explore Roles</div>
+            <ul>
+              <li>Data Analyst</li>
+              <li>Project Manager</li>
+              <li>Cyber Security Analyst</li>
+              <li>Data Scientist</li>
+              <li>Business Intelligence Analyst</li>
+              <li>Digital Marketing Specialist</li>
+              <li>UI / UX Designer</li>
+              <li>Machine Learning Engineer</li>
+              <li>Social Media Specialist</li>
+              <li>Computer Support Specialist</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Explore Categories</div>
+            <ul>
+              <li>Business</li>
+              <li>Data Science</li>
+              <li>Information Technology</li>
+              <li>Computer Science</li>
+              <li>Life Sciences</li>
+              <li>Physical Science and Engineering</li>
+              <li>Personal Development</li>
+              <li>Social Sciences</li>
+              <li>Language Learning</li>
+              <li>Arts and Humanities</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Earn a professional certificate</div>
+            <ul>
+              <li>Business</li>
+              <li>Computer Science</li>
+              <li>Data Science</li>
+              <li>Information Technology</li>
+            </ul>
+            <div class="courses-head sub">In- Demand careers</div>
+            <ul>
+              <li>Data Scientist</li>
+              <li>Full Stack Web Developer</li>
+              <li>Cloud Engineer</li>
+              <li>Project Manager</li>
+              <li>Game Developer</li>
+              <li>See all Career Accelerators</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Explore Trending Skills</div>
+            <ul>
+              <li>Python</li>
+              <li>Artificial Intelligence</li>
+              <li>Excel</li>
+              <li>Machine Learning</li>
+              <li>SQL</li>
+              <li>Project Management</li>
+              <li>Power BI</li>
+              <li>Marketing</li>
+            </ul>
+          </div>
+          <div class="courses-col">
+            <div class="courses-head">Subjects</div>
+            <ul>
+              <li>Cloud computing</li>
+              <li>Code foundations</li>
+              <li>Cybersecurity</li>
+              <li>Data visualization</li>
+              <li>Developer tools</li>
+              <li>DevOps</li>
+              <li>Game development</li>
+              <li>Math</li>
+              <li>Mobile development</li>
+              <li>Web design</li>
+              <li>Web development</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a href="learning.html">Live Learning</a></li>
+    <li><a href="plans.html">Plans& Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><button class="btn login">Log In</button></li>
+    <li><button class="btn signup">Sign Up</button></li>
+  </ul>
+  <div class="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
+ <div class="popup-overlay" id="loginPopup">
+    <div class="popup-card">
+      <span class="close" onclick="closePopup('loginPopup')">&times;</span>
+      <div class="popup-img">
+        <div class="diamond-bg">
+          <img src="images/login.jpg" alt="side-img"/>
+          <span class="circle circle1"></span>
+          <span class="circle circle2"></span>
+          <span class="circle circle3"></span>
+          <span class="circle circle4"></span>
+        </div>
+      </div>
+      <div class="popup-content">
+        <h2>Log in to continue your learning journey</h2>
+        <input type="email" placeholder="Enter email"/>
+        <button class="main-btn">Continue With Mail</button>
+        <div class="divider">Other Log in Options</div>
+        <div class="socials">
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/google-logo.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" width="20"></button>
+        </div>
+        <div class="action-link">
+          Don’t Have an account? <span class="link" onclick="showPopup('signupPopup')">Sign Up</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Popup -->
+  <div class="popup-overlay" id="signupPopup">
+    <div class="popup-card">
+      <span class="close" onclick="closePopup('signupPopup')">&times;</span>
+      <div class="popup-img">
+        <div class="diamond-bg">
+          <img src="images/login.jpg" alt="side-img"/>
+          <span class="circle circle1"></span>
+          <span class="circle circle2"></span>
+          <span class="circle circle3"></span>
+          <span class="circle circle4"></span>
+        </div>
+      </div>
+      <div class="popup-content">
+        <h2>Sign in to continue your learning journey</h2>
+        <input type="text" placeholder="Enter First Name"/>
+        <input type="text" placeholder="Enter Last Name"/>
+        <input type="email" placeholder="Enter email id"/>
+        <button class="main-btn">Sign In</button>
+        <div class="action-link">
+          Already have an account? <span class="link" onclick="showPopup('loginPopup')">Log In</span>
+        </div>
+        <div class="divider">Other Sign in Options</div>
+        <div class="socials">
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/google-logo.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" width="20"></button>
+          <button class="icon-btn"><img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" width="20"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+<div class="banner">
+    <div class="banner-content">
+      <h1>Achieve your career goals<br />with Webwave</h1>
+      <div class="desc">
+        Subscribe to build job-ready skills from world-class institutions.<br />
+        ₹4,975/month, cancel anytime
+      </div>
+      <button class="banner-btn">Start 7 day free trial</button>
+    </div>
+    <div class="banner-img-wrap">
+      <!-- Arc shifted to left -->
+      <svg
+        class="banner-arc"
+        viewBox="0 0 500 500"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <path
+          d="M500,50 A225,225 0 1,0 320,420"
+          fill="none"
+          stroke="#179148"
+          stroke-width="50"
+          shape-rendering="geometricPrecision"
+          transform="scale(-1,1) translate(-500,0)" 
+        />
+      </svg>
+      <img class="banner-img" src="images/hero.png" alt="Person" />
+    </div>
+  </div>
+<section class="services-section">
+  <h2>Ready to reimagine your career?</h2>
+  <p>Get the skills and real-world experience employers want with Career Accelerators</p>
+  <div class="slider-container">
+    <div class="slider-track">
+
+      <!-- Original cards -->
+      <div class="service-card">
+        <img src="images/about1.png" alt="Full Stack Developer" />
+        <h3>Full Stack Developer</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Gain full-stack web development skills and real projects experience.</p>
+      </div>
+      <div class="service-card">
+        <img src="images/learning2.png" alt="Digital Marketer" />
+        <h3>Digital Marketer</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Learn SEO, social media, and advertising tactics to grow brands online.</p>
+      </div>
+      <div class="service-card">
+        <a href="roles.html"><img src="images/learning1.png" alt="Data Scientist" /></a>
+        <h3>Data Scientist</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Explore data analysis and machine learning techniques.</p>
+      </div>
+      <div class="service-card">
+        <img src="images/course1.png" alt="Chat GPT" />
+        <h3>Chat GPT</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Master conversational AI and chatbot technologies.</p>
+      </div>
+      <div class="service-card">
+        <img src="images/course2.png" alt="AI Specialist" />
+        <h3>AI Specialist</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Build and deploy AI models and applications.</p>
+      </div>
+      <div class="service-card">
+        <img src="images/about2.jpg" alt="Cloud Engineer" />
+        <h3>Cloud Engineer</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Design and manage scalable cloud infrastructure.</p>
+      </div>
+
+      <!-- Duplicate cards for looping -->
+      <div class="service-card">
+        <img src="images/about1.png" alt="Full Stack Developer" />
+        <h3>Full Stack Developer</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Gain full-stack web development skills and real projects experience.</p>
+      </div>
+      <div class="service-card">
+        <img src="images/learning2.png" alt="Digital Marketer" />
+        <h3>Digital Marketer</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Learn SEO, social media, and advertising tactics to grow brands online.</p>
+      </div>
+      <div class="service-card">
+        <img src="images/learning1.png" alt="Data Scientist" />
+        <h3>Data Scientist</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Explore data analysis and machine learning techniques.</p>
+      </div>
+      <div class="service-card">
+        <img src="images/course1.png" alt="Chat GPT" />
+        <h3>Chat GPT</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Master conversational AI and chatbot technologies.</p>
+      </div>
+      <div class="service-card">
+        <img src="images/course2.png" alt="AI Specialist" />
+        <h3>AI Specialist</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Build and deploy AI models and applications.</p>
+      </div>
+      <div class="service-card">
+        <img src="images/about2.jpg" alt="Cloud Engineer" />
+        <h3>Cloud Engineer</h3>
+        <div class="service-info">
+          <span>⭐4.7</span><span>468k rating</span><span>30.5 total hours</span>
+        </div>
+        <p>Design and manage scalable cloud infrastructure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="learners-section">
+  <h2>Learners are viewing</h2>
+  <div class="carousel-container">
+    <button class="carousel-btn prev">&#8592;</button>
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="carousel-card">
+        <img src="images/view1.jpg" alt="Python Bootcamp" />
+        <h3>100 days of code: The complete python bro bootcamp</h3>
+        <div class="card-author">Dr. Anjel, Developer and lead instructer</div>
+        <div class="rating">4.7 
+          <span style="color: #ffb000;">&#9733; &#9733; &#9733; &#9733; &#9733;</span>
+          <span style="color: #373737;font-size:18px;">(378,181)</span>
+        </div>
+        <div class="price">₹539 <span class="old-price">₹3,219</span></div>
+        <div class="tag">Best seller</div>
+      </div>
+      <div class="carousel-card">
+        <img src="images/view2.png" alt="Full Stack Bootcamp" />
+        <h3>Complete Full stact web development bootcamp</h3>
+        <div class="card-author">Dr. Anjel, Developer and lead instructer</div>
+        <div class="rating">4.7 
+          <span style="color: #ffb000;">&#9733; &#9733; &#9733; &#9733; &#9733;</span>
+          <span style="color: #373737;font-size:18px;">(378,181)</span>
+        </div>
+        <div class="price">₹519 <span class="old-price">₹3,109</span></div>
+        <div class="tag">Best seller</div>
+      </div>
+      <div class="carousel-card">
+        <a href="roles.html"><img src="images/view3.jpg" alt="Data Analytics Bootcamp" /></a>
+        <h3>60 Days data analytics- Full courses bootcamp</h3>
+        <div class="card-author">Dr. Anjel, Developer and lead instructer</div>
+        <div class="rating">4.7 
+          <span style="color: #ffb000;">&#9733; &#9733; &#9733; &#9733; &#9733;</span>
+          <span style="color: #373737;font-size:18px;">(378,181)</span>
+        </div>
+        <div class="price">₹450 <span class="old-price">₹2,120</span></div>
+        <div class="tag">Best seller</div>
+      </div>
+      <div class="carousel-card">
+        <img src="images/virew4.jpg" alt="Business Intelligence" />
+        <h3>Business Intelligence- Full ideas for develope own business</h3>
+        <div class="card-author">Dr. Anjel, Developer and lead instructer</div>
+        <div class="rating">4.7 
+          <span style="color: #ffb000;">&#9733; &#9733; &#9733; &#9733; &#9733;</span>
+          <span style="color: #373737;font-size:18px;">(378,181)</span>
+        </div>
+        <div class="price">₹2000 <span class="old-price">₹4,500</span></div>
+        <div class="tag premium">Premium</div>
+      </div>
+      <div class="carousel-card">
+        <img src="images/view5.jpg" alt="Java Python Bootcamp" />
+        <h3>Full back of Java and Python Course, 90 days Bootcamp</h3>
+        <div class="card-author">Dr. Anjel, Developer and lead instructer</div>
+        <div class="rating">4.7 
+          <span style="color: #ffb000;">&#9733; &#9733; &#9733; &#9733; &#9733;</span>
+          <span style="color: #373737;font-size:18px;">(378,181)</span>
+        </div>
+        <div class="price">₹650 <span class="old-price">₹2,120</span></div>
+        <div class="tag">Best seller</div>
+      </div>
+    <div class="carousel-card">
+        <img src="images/view6.jpg" alt="Business Intelligence" />
+        <h3>SQL Popular Platforms Offering SQL Courses:</h3>
+        <div class="card-author">Dr. Arun, Developer and lead instructer</div>
+        <div class="rating">4.5 
+          <span style="color: #ffb000;">&#9733; &#9733; &#9733; &#9733; &#9733;</span>
+          <span style="color: #373737;font-size:18px;">(378,181)</span>
+        </div>
+        <div class="price">₹2500 <span class="old-price">₹5,000</span></div>
+        <div class="tag premium">Premium</div>
+      </div>
+    </div>
+    <button class="carousel-btn next">&#8594;</button>
+  </div>
+</section>
+<div class="header-search-section">
+  <div class="search-title">Search 10,000+ learning programs</div>
+  <div class="search-bar-container">
+    <div class="search-bar">
+      <span class="icon">🔍</span>
+      <input type="text" placeholder="e.g machine learning" />
+    </div>
+  </div>
+  <div class="category-row">
+    <span>Popular</span>
+    <span class="active">Artificial Intelligence</span>
+    <span>Business</span>
+    <span>Data science</span>
+    <span>Health</span>
+  </div>
+</div>
+<div class="content-section">
+  <div class="text-block">
+    77% of learners report career benefits, like landing a new job, earning a promotion, gaining applicable skills, and more.<sup>1</sup>
+  </div>
+  <div class="image-arc-container">
+    <svg class="image-arc"
+      viewBox="0 0 500 500"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid meet">
+      <path
+        d="M500,50 A225,225 0 1,0 320,420"
+        fill="none"
+        stroke="#179148"
+        stroke-width="50"
+        shape-rendering="geometricPrecision"
+        transform="scale(-1,1) translate(-500,0)" />
+    </svg>
+    <img class="featured-image" src="images/hero.png" alt="Person" />
+  </div>
+</div>
+<div class="plans-title">Plans for you or your team</div>
+<div class="plans-row">
+  <!-- Card 1 -->
+  <div class="plan-card">
+    <div class="plan-title">Single learning program</div>
+    <div class="plan-desc">
+      Learn a single topic or skill and<br>earn a credential
+    </div>
+    <div class="plan-price">₹4,299 <span class="plan-dash">-</span> ₹ 6,399</div>
+    <div class="plan-per">/ month</div>
+    <div style="height:21px"></div>
+    <div style="text-align:center;font-size:20px; margin-bottom:17px;">
+      Visit an individual course or<br>Specialization page to purchase.
+    </div>
+    <ul>
+      <li><span class="plan-check">&#10003;</span>
+          Access all courses within<br>the learning program
+      </li>
+      <li><span class="plan-check">&#10003;</span>
+          Earn a certificate upon<br>completion after your<br>trial ends
+      </li>
+    </ul>
+  </div>
+  <!-- Card 2 -->
+  <div class="plan-card">
+    <div class="plan-title">Coursera Plus Monthly</div>
+    <div class="plan-desc">
+      Complete multiple courses<br>and earn credentials in the short term
+    </div>
+    <div class="plan-price">₹6,259</div>
+    <div class="plan-per">/ month</div>
+    <button class="plan-btn trial">Start 7 day - Free trail</button>
+    <div class="guarantee">Cancel anytime</div>
+    <ul>
+      <li><span class="plan-check">&#10003;</span>
+          Access 10,000+ courses and<br>
+          Specializations from 170+ leading<br>
+          companies and universities
+      </li>
+      <li><span class="plan-check">&#10003;</span>
+          Learn job-relevant skills and tools<br>
+          with 1,000+ applied projects and<br>
+          hands-on labs from industry experts
+      </li>
+    </ul>
+  </div>
+  <!-- Card 3 -->
+  <div class="plan-card">
+    <div class="plan-title">Coursera Plus Annual</div>
+    <div class="plan-desc">
+      Combine flexibility and savings<br>with long-term learning goals
+    </div>
+    <div class="plan-price">₹36,599</div>
+    <div class="plan-per">/ year</div>
+    <button class="plan-btn">Try Annual</button>
+    <div class="guarantee">14-day money-back guarantee</div>
+    <ul>
+      <li><span class="plan-check">&#10003;</span>
+        Everything included in the<br>monthly plan, plus:
+      </li>
+      <li><span class="plan-check">&#10003;</span>
+        Save when you pay up front for<br>the year
+      </li>
+      <li><span class="plan-check">&#10003;</span>
+        Enjoy maximum flexibility to<br>achieve work/life balance and<br>learn at your own pace
+      </li>
+    </ul>
+  </div>
+</div>
+<div class="testimonials-section">
+    <div class="testimonial-heading">
+      See what others are achieving through learning
+    </div>
+    <div class="testimonial-cards-row">
+      <div class="testimonial-card">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar">DS</div>
+          <div class="testimonial-name">Diksha</div>
+        </div>
+        <div class="testimonial-message">
+          Because of this course I was able to clear my two interviews...<br>
+          Thanks for making such wonderful content.
+        </div>
+        <a class="testimonial-link" href="#">
+          View this java course
+          <svg fill="#2196f3" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar">S</div>
+          <div class="testimonial-name">Sneka</div>
+        </div>
+        <div class="testimonial-message">
+          I would highly recommend this Web Development Bootcamp to anyone interested in pursuing a career in web development or looking to enhance their skills in this field
+        </div>
+        <a class="testimonial-link" href="#">
+          View this web development
+          <svg fill="#2196f3" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar">AK</div>
+          <div class="testimonial-name">Arunkumar</div>
+        </div>
+        <div class="testimonial-message">
+          Today, I am a software developer, and I credit a significant part of my success to the solid foundation laid by this course.
+        </div>
+        <a class="testimonial-link" href="#">
+          View this Java course 
+          <svg fill="#2196f3" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-user">
+          <div class="testimonial-avatar">S</div>
+          <div class="testimonial-name">Suriya</div>
+        </div>
+        <div class="testimonial-message">
+          This has helped me so much in my career...I joined as a frontend engineer and eventually transitioned to full stack engineer with the help of this course.
+        </div>
+        <a class="testimonial-link" href="#">
+          View this full stack deve...
+          <svg fill="#2196f3" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <footer class="footer-nav">
+  <div class="footer-row">
+    <div class="footer-col">
+      <div class="footer-title">About</div>
+      <ul>
+        <li>About us</li>
+        <li>Careers</li>
+        <li>Contact us</li>
+        <li>Blog</li>
+        <li>Investors</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">In- Demand careers</div>
+      <ul>
+        <li>Data Scientist</li>
+        <li>Full Stack Web Developer</li>
+        <li>Cloud Engineer</li>
+        <li>Project Manager</li>
+        <li>Game Developer</li>
+        <li>See all Career Accelerators</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Subjects</div>
+      <ul>
+        <li>AI</li>
+        <li>Cloud computing</li>
+        <li>Code foundations</li>
+        <li>Computer science</li>
+        <li>Cybersecurity</li>
+        <li>Data analytics</li>
+        <li>Data science</li>
+        <li>Data visualization</li>
+        <li>Developer tools</li>
+        <li>DevOps</li>
+        <li>Game development</li>
+        <li>IT</li>
+        <li>Machine learning</li>
+        <li>Math</li>
+        <li>Mobile development</li>
+        <li>Web design</li>
+        <li>Web development</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Discover Webwave</div>
+      <ul>
+        <li>Get the app</li>
+        <li>Teach on webwave</li>
+        <li>Plans and Pricing</li>
+        <li>Affiliate</li>
+        <li>Help and Support</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Legal & Accessibility</div>
+      <ul>
+        <li>Accessibility statement</li>
+        <li>Privacy policy</li>
+        <li>Sitemap</li>
+        <li>Terms</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="js/header.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
